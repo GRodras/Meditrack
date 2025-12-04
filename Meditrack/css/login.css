@@ -1,0 +1,132 @@
+/* 1. Configuración Base y Fondo Médico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    /* Fondo azul muy pálido, higiénico y profesional */
+    background-color: #eef4f9; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Centra verticalmente en toda la pantalla */
+    padding: 20px;
+}
+
+/* 2. Tarjeta de Login (Wrapper) */
+.auth-wrapper {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px; /* Ancho controlado */
+    padding: 40px;
+    border-radius: 8px;
+    /* Borde superior "Azul Médico" para consistencia con el resto de la app */
+    border-top: 6px solid #0288d1; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* 3. Título */
+.auth-wrapper h1 {
+    color: #01579b; /* Azul oscuro corporativo */
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* 4. Estilos del Formulario */
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #546e7a; /* Gris azulado clínico */
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cfd8dc;
+    border-radius: 4px;
+    background-color: #fafafa; /* Fondo input muy suave */
+    font-size: 1rem;
+    color: #37474f;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al escribir (Focus) */
+input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #29b6f6; /* Azul brillante */
+    box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.1);
+}
+
+/* 5. Botón de Login */
+.btn {
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px;
+    width: 100%;
+    text-transform: uppercase; /* Estilo técnico/profesional */
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background-color: #0288d1; /* Azul principal */
+    color: white;
+    box-shadow: 0 4px 6px rgba(2, 136, 209, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #0277bd;
+    transform: translateY(-1px);
+}
+
+/* 6. Footer (Link a Registro) */
+.auth-footer {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #78909c;
+}
+
+.auth-footer a {
+    color: #0288d1;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: #01579b;
+    text-decoration: underline;
+}
+
+/* Responsive para pantallas muy pequeñas */
+@media (max-width: 420px) {
+    .auth-wrapper {
+        padding: 25px;
+        box-shadow: none; /* Quitamos sombra en móviles para limpiar visualmente */
+        background-color: transparent; /* Opcional: fondo transparente en móvil */
+        border-top: none; 
+    }
+    
+    /* Si hacemos el fondo transparente, necesitamos que los inputs resalten más */
+    input {
+        border: 1px solid #b0bec5;
+        background-color: #fff;
+    }
+}

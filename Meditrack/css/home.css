@@ -1,0 +1,41 @@
+/* Hero Section (Landing) */
+.hero {
+    /* Degradado específico de la home */
+    background: linear-gradient(135deg, var(--white) 0%, #e1f5fe 100%);
+    min-height: calc(100vh - 60px); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+}
+.hero h1 { font-size: 3rem; }
+.hero-buttons { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Cards del Dashboard */
+.dash-card {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 8px;
+    border-top: 5px solid var(--primary);
+    text-align: center;
+    box-shadow: var(--shadow);
+    display: block; /* Asegura comportamiento de bloque en el enlace */
+    transition: transform 0.3s;
+}
+.dash-card:hover { transform: translateY(-5px); }
+.dash-card i { font-size: 3rem; margin-bottom: 15px; color: var(--primary); }
+
+/* Colores específicos de tarjetas */
+.dash-card:nth-child(2) { border-color: var(--secondary); }
+.dash-card:nth-child(2) i { color: var(--secondary); }
+.dash-card:nth-child(3) { border-color: #7e57c2; }
+.dash-card:nth-child(3) i { color: #7e57c2; }

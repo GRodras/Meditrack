@@ -1,0 +1,47 @@
+using Backend.Dtos;
+using Backend.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
+namespace Backend.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize]
+    public class UserController : ControllerBase
+    {
+        private readonly IUserService _service;
+
+        public UserController(IUserService service)
+        {
+            _service = service;
+        }
+
+        private int GetUserId()
+        {
+            return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+        }
+
+        // GET api/user/me
+        [HttpGet("me")]
+        public async Task<IActionResult> GetProfile()
+        {
+            var userId = GetUserId();
+            var user = await _service.GetUserByIdAsync(userId);
+
+            if (user == null)
+                return NotFound();
+
+            var dto = new UserDto
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                CreatedAt = user.CreatedAt
+            };
+
+            return Ok(dto);
+        }
+    }
+}

@@ -1,0 +1,25 @@
+/* Centrado vertical exclusivo de estas páginas */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tarjeta de login/registro */
+.auth-wrapper {
+    background-color: var(--white);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 8px;
+    border-top: 6px solid var(--primary); /* Usa variable de main */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-wrapper h1 { margin-bottom: 20px; }
+form { text-align: left; }
+
+/* Ajuste específico de botón al 100% de ancho solo aquí */
+.btn { width: 100%; margin-top: 10px; }
+.auth-footer { margin-top: 20px; font-size: 0.9rem; }

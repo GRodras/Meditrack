@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My reminders</title>
+    <!-- Estilos básicos para que se vea decente -->
+    <link rel="stylesheet" href="css/reminder.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navbar.css">
+
+
+</head>
+<header class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">Meditrack</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="calendar.html">Calendar</a>
+        </nav>
+
+        <div class="nav-auth">
+            <a href="login.html" class="btn-nav">Login</a>
+            <a href="register.html" class="btn-nav-outline">Register</a>
+        </div>
+    </div>
+</header>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Mis Recordatorios</h2>
+            <button class="btn-logout" id="logoutBtn">Log out</button>
+        </div>
+
+        <!-- Botón que abre el modal -->
+        <button class="btn-add" id="openModalBtn">+ New reminder</button>
+
+        <hr>
+
+        <!-- Aquí saldrán los datos -->
+        <div id="listaRecordatorios">
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- EL MODAL (Formulario oculto) -->
+    <div id="miModal" class="modal">
+        <div class="modal-content">
+            <h3>New reminder</h3>
+            <form id="formGuardar">
+                <label>Name:</label>
+                <input type="text" id="titulo" required>
+
+                <label>Date:</label>
+                <input type="date" id="fecha" required>
+
+                <label>Hora:</label>
+                <input type="time" id="hora" required>
+
+                <label>Comments:</label>
+                <textarea id="notas"></textarea>
+
+                <button type="submit" class="btn-add" style="width:100%">Save</button>
+                <button type="button" id="closeModalBtn"
+                    style="margin-top:10px; width:100%; background:#ccc;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TU JAVASCRIPT -->
+    <script src="js/reminders.js"></script>
+
+</body>
+
+</html>

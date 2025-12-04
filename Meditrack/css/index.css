@@ -1,0 +1,109 @@
+/* =========================================
+   HOME - HERO PRINCIPAL
+   ========================================= */
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--white) 0%, #e6f2fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* Compensa header fijo */
+    padding: 100px 20px 40px;
+}
+
+/* Contenedor del contenido */
+.hero .container {
+    max-width: 760px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Título principal */
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+/* Subtítulo */
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* Botones */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Ajustes para los botones ya definidos en main.css */
+.hero .btn {
+    padding: 14px 32px;
+    border-radius: 30px; /* estilo más moderno */
+    text-transform: none; /* más elegante */
+    font-size: 1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.hero .btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    text-transform: none;
+}
+
+/* Animación */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero .btn {
+        width: 100%;
+    }
+}
+
+.hero {
+    padding-top: 120px; /* para compensar header fijo */
+}
+

@@ -1,0 +1,136 @@
+/* =========================================
+   CABECERA DEL CALENDARIO
+   ========================================= */
+.calendar-header {
+    /* Usamos el degradado entre tus dos azules principales para dar volumen */
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--white);
+    padding: 20px 25px; /* Un poco más de aire */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Bordes redondeados superiores un poco más pronunciados */
+    border-radius: 12px 12px 0 0;
+    
+    /* Sutil sombra para separarlo del fondo */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10; /* Para que la sombra caiga sobre la rejilla */
+}
+
+.calendar-header h2 {
+    color: var(--white);
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600; /* Coherente con tu h1, h2 del main */
+    letter-spacing: 0.5px;
+}
+
+.calendar-header button {
+    background: rgba(255, 255, 255, 0.15); /* Efecto cristal */
+    border: none; /* Quitamos el borde sólido para modernizar */
+    color: var(--white);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Misma transición que tus botones .btn */
+    
+    /* Centrar iconos si usas texto o svg */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-header button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   REJILLA PRINCIPAL
+   ========================================= */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--white);
+    
+    /* Quitamos bordes gruesos y usamos la sombra de tu variable main */
+    border: none;
+    box-shadow: var(--shadow);
+    
+    /* Redondeamos abajo para cerrar la tarjeta */
+    border-radius: 0 0 12px 12px;
+    overflow: hidden; /* Importante para que las esquinas recorten el contenido */
+}
+
+/* =========================================
+   CELDAS: DÍAS DE LA SEMANA (LUN, MAR...)
+   ========================================= */
+.day-name {
+    background: var(--white); /* Limpieza visual */
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    
+    /* Usamos tu variable de texto gris medio */
+    color: var(--text-light);
+    
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--bg-color); /* Separador sutil usando el color de fondo */
+}
+
+/* =========================================
+   CELDAS: DÍAS DEL MES
+   ========================================= */
+.calendar-day {
+    min-height: 100px;
+    
+    /* Bordes muy sutiles usando el color de fondo de la web */
+    border-right: 1px solid #f1f5f9; 
+    border-bottom: 1px solid #f1f5f9;
+    
+    padding: 12px;
+    cursor: pointer;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative; /* Necesario para efectos de 'Today' */
+}
+
+/* Quitamos el borde derecho del último día de la fila */
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+/* HOVER: Usamos un tinte muy suave de tu color primario */
+.calendar-day:hover {
+    background-color: #e3f2fd; /* Azul muy pálido, casi blanco */
+    z-index: 5;
+    /* Borde interno usando tu color Primario */
+    box-shadow: inset 0 0 0 1px var(--primary-color);
+}
+
+/* =========================================
+   ESTADO: DÍA ACTUAL (TODAY)
+   ========================================= */
+.calendar-day.today {
+    /* Fondo: Un tinte suave de tu color secundario (Cian) */
+    background-color: rgba(38, 198, 218, 0.08); 
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* Indicador visual elegante para el día actual (Barra superior) */
+.calendar-day.today::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--secondary-color); /* Tu color Cian/Turquesa */
+}

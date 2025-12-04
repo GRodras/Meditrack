@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Meditrack</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/navbar.css">
+
+</head>
+<header class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">Meditrack</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="calendar.html">Calendar</a>
+        </nav>
+
+        <div class="nav-auth">
+            <a href="login.html" class="btn-nav">Login</a>
+            <a href="register.html" class="btn-nav-outline">Register</a>
+        </div>
+    </div>
+</header>
+
+<body>
+
+    <section class="container">
+        <h1>Calendar</h1>
+
+        <div class="calendar-header">
+            <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+            <h2 id="currentMonth"></h2>
+            <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+
+</html>

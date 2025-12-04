@@ -1,0 +1,13 @@
+# Ignorar carpetas de compilación de .NET (donde sea que estén)
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+
+# Ignorar base de datos local
+*.db
+*.sqlite
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
